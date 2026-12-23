@@ -159,7 +159,7 @@ each button by touch, mouse, and keyboard.
 
 ### Tests for User Story 1 (write first, must fail)
 
-- [ ] T032 [US1] Write src/design-system/components/Button/Button.stories.tsx in src/design-system/components/Button/Button.stories.tsx:
+- [X] T032 [US1] Write src/design-system/components/Button/Button.stories.tsx in src/design-system/components/Button/Button.stories.tsx:
   - stories: Primary, Secondary, Positive, Negative, WithIcon, FullWidth, Disabled, and
     LongLabel (German labels such as "Lösung zeigen" and "Hinweis zeigen");
   - play: Enter and Space each call `onClick` once (`fn()`);
@@ -171,12 +171,12 @@ each button by touch, mouse, and keyboard.
 
 ### Implementation for User Story 1
 
-- [ ] T033 [US1] Implement src/design-system/components/Button/Button.tsx per contracts/components.md in src/design-system/components/Button/Button.tsx:
+- [X] T033 [US1] Implement src/design-system/components/Button/Button.tsx per contracts/components.md in src/design-system/components/Button/Button.tsx:
   - `variant?: 'primary' | 'secondary' | 'positive' | 'negative'`, default `'primary'`;
   - `icon?: IconName`, `fullWidth?`, `disabled?`;
   - a native `<button type="button">` unless `type` is given;
   - no `className` passthrough.
-- [ ] T034 [US1] Create src/design-system/components/Button/Button.module.css in src/design-system/components/Button/Button.module.css, using tokens only:
+- [X] T034 [US1] Create src/design-system/components/Button/Button.module.css in src/design-system/components/Button/Button.module.css, using tokens only:
   - variants: primary = category yellow with ink text, secondary = surface, positive =
     positive with text-on-strong, negative = negative with text-on-strong;
   - `--border`, `--shadow`, `--radius-sm`, `min-height: var(--size-tap-min)`,
@@ -186,7 +186,7 @@ each button by touch, mouse, and keyboard.
     `transform: translate(var(--shadow-offset), var(--shadow-offset))`, with transition
     `var(--motion-duration)`;
   - disabled: muted text that still meets AA.
-- [ ] T035 [US1] Export `Button` and its types from src/design-system/index.ts, and render the placeholder in src/main.tsx with a disabled `<Button>Das Spiel folgt bald</Button>` under the `<h1>` (src/design-system/index.ts, src/main.tsx)
+- [X] T035 [US1] Export `Button` and its types from src/design-system/index.ts, and render the placeholder in src/main.tsx with a disabled `<Button>Das Spiel folgt bald</Button>` under the `<h1>` (src/design-system/index.ts, src/main.tsx)
 
 **Checkpoint**: US1 is complete; tokens and Button are documented and tested.
 
