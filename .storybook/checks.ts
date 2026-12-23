@@ -13,10 +13,15 @@ function isRendered(element: Element): boolean {
   return rect.width > 0 && rect.height > 0 && style.visibility !== "hidden";
 }
 
-/** The element a user actually taps: the associated label for (visually hidden) inputs. */
+function isLargeEnough(element: Element): boolean {
+  const { width, height } = element.getBoundingClientRect();
+  return width + 0.5 >= MIN_TAP_TARGET && height + 0.5 >= MIN_TAP_TARGET;
+}
+
+/** The element a user actually taps: the wrapping label for visually hidden inputs. */
 function tapTarget(element: Element): Element {
-  if (element instanceof HTMLInputElement) {
-    const label = element.closest("label") ?? element.labels?.[0];
+  if (element instanceof HTMLInputElement && !isLargeEnough(element)) {
+    const label = element.closest("label");
     if (label) return label;
   }
   return element;
@@ -38,8 +43,8 @@ export function expectTapTargets(container: Element): void {
     if (!isRendered(target)) continue;
     if (element instanceof HTMLElement && element.closest("[inert], [aria-hidden='true']"))
       continue;
-    const { width, height } = target.getBoundingClientRect();
-    if (width + 0.5 < MIN_TAP_TARGET || height + 0.5 < MIN_TAP_TARGET) {
+    if (!isLargeEnough(target)) {
+      const { width, height } = target.getBoundingClientRect();
       const name =
         element.getAttribute("aria-label") ?? element.textContent?.trim() ?? element.tagName;
       tooSmall.push(`${name || element.tagName} (${Math.round(width)}x${Math.round(height)})`);

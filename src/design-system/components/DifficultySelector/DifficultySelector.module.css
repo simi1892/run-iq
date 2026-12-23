@@ -1,0 +1,74 @@
+.fieldset {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-block-end: var(--space-3);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-black);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-control-min)), 1fr));
+  gap: var(--space-4);
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: calc(var(--size-tap-min) * 2);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-on-strong);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-black);
+  cursor: pointer;
+  transition:
+    transform var(--motion-duration) var(--motion-easing),
+    box-shadow var(--motion-duration) var(--motion-easing);
+}
+
+.easy {
+  background: var(--color-easy);
+}
+
+.difficult {
+  background: var(--color-difficult);
+}
+
+.tile[data-checked] {
+  border: var(--border-strong);
+  box-shadow: var(--shadow-pressed);
+  transform: translate(var(--shadow-offset), var(--shadow-offset));
+}
+
+.tile:has(input:focus-visible) {
+  outline: var(--border-width-strong) solid var(--color-focus);
+  outline-offset: var(--space-1);
+}
+
+.label {
+  overflow-wrap: anywhere;
+}
+
+.check {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--size-icon-lg);
+  min-height: var(--size-icon-lg);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: var(--border);
+}

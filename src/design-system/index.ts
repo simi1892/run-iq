@@ -7,8 +7,16 @@ export type {
 } from "./components/AnswerOption/AnswerOption";
 export { Button } from "./components/Button/Button";
 export type { ButtonProps, ButtonVariant } from "./components/Button/Button";
+export { Dialog } from "./components/Dialog/Dialog";
+export type { DialogAction, DialogProps } from "./components/Dialog/Dialog";
+export { DifficultySelector } from "./components/DifficultySelector/DifficultySelector";
+export type { DifficultySelectorProps } from "./components/DifficultySelector/DifficultySelector";
 export { JudgeControls } from "./components/JudgeControls/JudgeControls";
 export type { JudgeControlsProps } from "./components/JudgeControls/JudgeControls";
+export { NameInput } from "./components/NameInput/NameInput";
+export type { NameInputProps } from "./components/NameInput/NameInput";
+export { PassDeviceScreen } from "./components/PassDeviceScreen/PassDeviceScreen";
+export type { PassDeviceScreenProps } from "./components/PassDeviceScreen/PassDeviceScreen";
 export { QuizCard } from "./components/QuizCard/QuizCard";
 export type { CardOptions, Difficulty, QuizCardProps } from "./components/QuizCard/QuizCard";
 export { segmentQuestion } from "./components/QuizCard/segmentQuestion";

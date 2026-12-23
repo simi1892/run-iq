@@ -3,9 +3,23 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, lazyPlugins } from "vite-plus";
 import { playwright } from "vite-plus/test/browser-playwright";
 
-const storybookProject = (name: string, viewport: { width: number; height: number }) => ({
+/**
+ * Storybook resizes the page to the story's viewport global before each story, so the size is
+ * selected by name from the viewports defined in .storybook/preview.tsx.
+ */
+const storybookProject = (
+  name: string,
+  viewportName: string,
+  viewport: { width: number; height: number },
+) => ({
   extends: true as const,
-  plugins: [storybookTest({ configDir: ".storybook", storybookScript: "vp run storybook" })],
+  plugins: [
+    storybookTest({
+      configDir: ".storybook",
+      storybookScript: "vp run storybook",
+      initialGlobals: { viewport: { value: viewportName, isRotated: false } },
+    }),
+  ],
   test: {
     name,
     browser: {
@@ -63,8 +77,8 @@ export default defineConfig({
           include: ["src/**/*.test.ts", "tests/**/*.test.ts"],
         },
       },
-      storybookProject("storybook-mobile", { width: 320, height: 568 }),
-      storybookProject("storybook-desktop", { width: 1440, height: 900 }),
+      storybookProject("storybook-mobile", "phoneSmall", { width: 320, height: 568 }),
+      storybookProject("storybook-desktop", "desktop", { width: 1440, height: 900 }),
     ],
   },
 });

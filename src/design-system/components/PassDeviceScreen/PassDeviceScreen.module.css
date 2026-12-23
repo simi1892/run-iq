@@ -1,0 +1,41 @@
+.screen {
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--layout-gutter);
+  background: var(--color-paper);
+  color: var(--color-text);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+}
+
+.message {
+  justify-self: start;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-category);
+  color: var(--color-ink);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-black);
+}
+
+.prompt {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.name {
+  display: block;
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-black);
+}

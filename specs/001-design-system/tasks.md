@@ -330,19 +330,19 @@ two large judge controls.
 
 ### Tests for User Story 4 (write first, must fail)
 
-- [ ] T052 [P] [US4] Write src/design-system/components/PassDeviceScreen/PassDeviceScreen.stories.tsx in src/design-system/components/PassDeviceScreen/PassDeviceScreen.stories.tsx:
+- [X] T052 [P] [US4] Write src/design-system/components/PassDeviceScreen/PassDeviceScreen.stories.tsx in src/design-system/components/PassDeviceScreen/PassDeviceScreen.stories.tsx:
   - stories: Default ("Anna"), WithRoundMessage ("Die Gedächtnisrunde beginnt"), LongName;
   - play: "Gib das Gerät an Anna weiter" is shown;
   - play: the message is rendered above the prompt;
   - play: the button "Ich bin Anna – los geht's" calls `onConfirm` via click and Enter;
   - play: the component renders no props-supplied card content (it has none).
-- [ ] T053 [P] [US4] Write src/design-system/components/DifficultySelector/DifficultySelector.stories.tsx in src/design-system/components/DifficultySelector/DifficultySelector.stories.tsx:
+- [X] T053 [P] [US4] Write src/design-system/components/DifficultySelector/DifficultySelector.stories.tsx in src/design-system/components/DifficultySelector/DifficultySelector.stories.tsx:
   - stories: NoneSelected, Easy, Difficult;
   - play: there are exactly two radios, "Einfach" and "Schwierig";
   - play: ArrowRight and ArrowDown move the selection and call `onChange('difficult')`;
   - play: the selected tile shows a check icon;
   - play: the legend is "Schwierigkeit wählen".
-- [ ] T054 [P] [US4] Write src/design-system/components/Dialog/Dialog.stories.tsx in src/design-system/components/Dialog/Dialog.stories.tsx:
+- [X] T054 [P] [US4] Write src/design-system/components/Dialog/Dialog.stories.tsx in src/design-system/components/Dialog/Dialog.stories.tsx:
   - stories: Dismissible, NonDismissible, OneAction, TwoActions, LongContent (fits 320×568
     and scrolls the body);
   - play: when opened from a trigger button, focus is inside the dialog;
@@ -350,7 +350,7 @@ two large judge controls.
   - play: Escape calls `onDismiss` when dismissible and does nothing when non-dismissible;
   - play: after closing, focus returns to the trigger;
   - play: "Abbrechen" calls the secondary action.
-- [ ] T055 [P] [US4] Write src/design-system/components/NameInput/NameInput.stories.tsx in src/design-system/components/NameInput/NameInput.stories.tsx:
+- [X] T055 [P] [US4] Write src/design-system/components/NameInput/NameInput.stories.tsx in src/design-system/components/NameInput/NameInput.stories.tsx:
   - stories: Empty (placeholder "z. B. Anna"), Filled, AtLimit (20 characters), Error
     ("Bitte gib einen Namen ein"), Disabled;
   - play: the visible label "Name Spieler 1" is associated with the input;
@@ -360,13 +360,13 @@ two large judge controls.
 
 ### Implementation for User Story 4
 
-- [ ] T056 [P] [US4] Implement src/design-system/components/PassDeviceScreen/PassDeviceScreen.tsx and PassDeviceScreen.module.css (`playerName`, `message?`, `onConfirm`; full-height paper surface, name at `--text-3xl`, full-width primary Button) in src/design-system/components/PassDeviceScreen/
-- [ ] T057 [P] [US4] Implement src/design-system/components/DifficultySelector/DifficultySelector.tsx and DifficultySelector.module.css in src/design-system/components/DifficultySelector/:
+- [X] T056 [P] [US4] Implement src/design-system/components/PassDeviceScreen/PassDeviceScreen.tsx and PassDeviceScreen.module.css (`playerName`, `message?`, `onConfirm`; full-height paper surface, name at `--text-3xl`, full-width primary Button) in src/design-system/components/PassDeviceScreen/
+- [X] T057 [P] [US4] Implement src/design-system/components/DifficultySelector/DifficultySelector.tsx and DifficultySelector.module.css in src/design-system/components/DifficultySelector/:
   - native `fieldset`, `legend`, and two `input type="radio"` elements styled as tiles;
   - easy tile `--color-easy` and difficult tile `--color-difficult`;
   - selected: `--border-width-strong` plus a check icon;
   - props `value: Difficulty | null`, `onChange`, `legend?`, `name?`.
-- [ ] T058 [P] [US4] Implement src/design-system/components/Dialog/Dialog.tsx and Dialog.module.css in src/design-system/components/Dialog/:
+- [X] T058 [P] [US4] Implement src/design-system/components/Dialog/Dialog.tsx and Dialog.module.css in src/design-system/components/Dialog/:
   - native `<dialog>` with `showModal()` and `close()` driven by `open`;
   - the `cancel` event: `preventDefault()` when `dismissible === false`, otherwise
     `onDismiss`;
@@ -374,8 +374,8 @@ two large judge controls.
   - backdrop `--color-backdrop` with no blur;
   - title as `h2` linked by `aria-labelledby`;
   - the body scrolls and the actions stay visible.
-- [ ] T059 [P] [US4] Implement src/design-system/components/NameInput/NameInput.tsx and NameInput.module.css (`label`, `value`, `onChange`, `placeholder?`, `maxLength` default 20, `error?`, `disabled?`; counter "{n}/{max}") in src/design-system/components/NameInput/
-- [ ] T060 [US4] Export `PassDeviceScreen`, `DifficultySelector`, `Dialog`, `NameInput`, and their types from src/design-system/index.ts
+- [X] T059 [P] [US4] Implement src/design-system/components/NameInput/NameInput.tsx and NameInput.module.css (`label`, `value`, `onChange`, `placeholder?`, `maxLength` default 20, `error?`, `disabled?`; counter "{n}/{max}") in src/design-system/components/NameInput/
+- [X] T060 [US4] Export `PassDeviceScreen`, `DifficultySelector`, `Dialog`, `NameInput`, and their types from src/design-system/index.ts
 
 **Checkpoint**: US4 is complete; all 10 components are done.
 
