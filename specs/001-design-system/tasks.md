@@ -33,17 +33,17 @@ incomplete, then implement.
 **Purpose**: an empty repository becomes a Vite+ React + TypeScript project with exact version
 pins and a Docker app service.
 
-- [ ] T001 Create `.node-version` containing `26.15.1` in .node-version
-- [ ] T002 Create package.json in package.json:
+- [X] T001 Create `.node-version` containing `26.15.1` in .node-version
+- [X] T002 Create package.json in package.json:
   - `"private": true`, `"type": "module"`, `"packageManager": "pnpm@12.30.1"`.
   - Exact pins (no `^`/`~`):
     - dependencies: `react@19.3.1`, `react-dom@19.3.1`;
     - devDependencies: `vite-plus@1.11.1`, `@vitejs/plugin-react@6.3.1`, `typescript@7.1.2`,
       `@types/react@19.3.4`, `@types/react-dom@19.3.0`, `@types/node@26.6.12`.
   - Scripts: `dev: vp dev`, `build: vp build`, `check: vp check`, `test: vp test`.
-- [ ] T003 [P] Create pnpm-workspace.yaml with `overrides: { "vite@*": "npm:@voidzero-dev/vite-plus-core@8.4.4001", "vitest@*": "5.1.2" }` in pnpm-workspace.yaml (research R3)
-- [ ] T004 [P] Create tsconfig.json with `strict: true`, `noUncheckedIndexedAccess: true`, `exactOptionalPropertyTypes: true`, `jsx: "react-jsx"`, `moduleResolution: "bundler"`, `types: ["vite-plus/client"]`, and include `src`, `tests`, `.storybook` in tsconfig.json
-- [ ] T005 Create vite.config.ts in vite.config.ts:
+- [X] T003 [P] Create pnpm-workspace.yaml with `overrides: { "vite@*": "npm:@voidzero-dev/vite-plus-core@8.4.4001", "vitest@*": "5.1.2" }` in pnpm-workspace.yaml (research R3)
+- [X] T004 [P] Create tsconfig.json with `strict: true`, `noUncheckedIndexedAccess: true`, `exactOptionalPropertyTypes: true`, `jsx: "react-jsx"`, `moduleResolution: "bundler"`, `types: ["vite-plus/client"]`, and include `src`, `tests`, `.storybook` in tsconfig.json
+- [X] T005 Create vite.config.ts in vite.config.ts:
   - `defineConfig` from `vite-plus` and the React plugin.
   - `lint` with `typeAware: true` and `typeCheck: true`.
   - Rule `no-restricted-imports` forbidding `storybook` and `@storybook/*`, with an override
@@ -51,17 +51,17 @@ pins and a Docker app service.
   - Default `fmt`.
   - `test.projects` with one project, `unit` (environment `node`, include
     `src/**/*.test.ts` and `tests/**/*.test.ts`).
-- [ ] T006 [P] Create index.html in index.html: `<html lang="de-CH">`, a viewport meta tag, title "Run-IQ", and an entry script at `/src/main.tsx`.
-- [ ] T007 [P] Create src/main.tsx rendering `<h1>Run-IQ</h1><p>Das Spiel folgt bald.</p>` with `createRoot` in src/main.tsx (placeholder, research R13)
-- [ ] T008 [P] Create .gitignore (node_modules, dist, storybook-static, coverage, .vite) and .dockerignore (node_modules, dist, storybook-static, .git) in .gitignore and .dockerignore
-- [ ] T009 Run `vp install` to generate and commit pnpm-lock.yaml. Verify with `vp toolchain` that Vite+ 1.11.1, core 8.4.4001, and Vitest 5.1.2 are used, and with `pnpm why vite` that only the core alias resolves (pnpm-lock.yaml).
-- [ ] T010 Create Dockerfile in Dockerfile, following https://viteplus.dev/guide/docker:
+- [X] T006 [P] Create index.html in index.html: `<html lang="de-CH">`, a viewport meta tag, title "Run-IQ", and an entry script at `/src/main.tsx`.
+- [X] T007 [P] Create src/main.tsx rendering `<h1>Run-IQ</h1><p>Das Spiel folgt bald.</p>` with `createRoot` in src/main.tsx (placeholder, research R13)
+- [X] T008 [P] Create .gitignore (node_modules, dist, storybook-static, coverage, .vite) and .dockerignore (node_modules, dist, storybook-static, .git) in .gitignore and .dockerignore
+- [X] T009 Run `vp install` to generate and commit pnpm-lock.yaml. Verify with `vp toolchain` that Vite+ 1.11.1, core 8.4.4001, and Vitest 5.1.2 are used, and with `pnpm why vite` that only the core alias resolves (pnpm-lock.yaml).
+- [X] T010 Create Dockerfile in Dockerfile, following https://viteplus.dev/guide/docker:
   - Stage `deps`: `FROM ghcr.io/voidzero-dev/vite-plus:1.11.1`, copy the manifests with
     `--chown=vp:vp`, then `vp install --frozen-lockfile`.
   - Stage `build-app`: `FROM deps`, copy the sources, `vp build`, then
     `RUN ! grep -rEil "storybook|\.stories" dist`.
   - Stage `app`: `FROM nginx:1.30.9-alpine3.24`, copy `dist` to `/usr/share/nginx/html`.
-- [ ] T011 Create compose.yaml with service `app` (build target `app`, port `8080:80`) in compose.yaml
+- [X] T011 Create compose.yaml with service `app` (build target `app`, port `8080:80`) in compose.yaml
 
 **Checkpoint**: the toolchain works end to end.
 

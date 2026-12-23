@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+storybook-static
+coverage
+.git
+.vite
+*.log
+.env*
+Dockerfile
+.dockerignore
