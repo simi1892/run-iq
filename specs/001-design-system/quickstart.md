@@ -8,7 +8,7 @@ artifacts only; it contains no implementation code.
 ## Prerequisites
 
 - Global `vp` CLI installed (`curl -fsSL https://vite.plus | bash`). It provisions Node.js
-  `26.15.1` from `.node-version` and pnpm `12.30.1` from `package.json#packageManager`.
+  `26.15.1` from `.node-version` and pnpm `12.30.1` from `package.json#devEngines`.
 - Docker with Compose v2.
 - One-time browser install for component tests: `vp exec playwright install chromium`.
 

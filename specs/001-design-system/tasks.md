@@ -423,14 +423,14 @@ and plain text, and is usable at 320, 390, 768, and 1440 px.
 
 **Purpose**: quality gates, documentation, and validation of the success criteria.
 
-- [ ] T070 [P] Create README.md (English) in README.md:
+- [X] T070 [P] Create README.md (English) in README.md:
   - project summary;
   - prerequisites (`vp`, Docker);
   - commands `vp dev`, `vp check`, `vp test`, `vp build`, `vp run storybook`,
     `docker compose up`;
   - design-system conventions (tokens only, stories for every shared component, German UI
     copy).
-- [ ] T071 [P] Add a "Grundlagen/Einführung" docs story listing the component catalog and the composition rules (story-only) in src/design-system/docs/Introduction.stories.tsx
+- [X] T071 [P] Add a "Grundlagen/Einführung" docs story listing the component catalog and the composition rules (story-only) in src/design-system/docs/Introduction.stories.tsx
 - [ ] T072 Run the full quickstart.md steps 1–6. Confirm `vp check`, `vp test`, `vp build`, the `dist` grep, `docker compose build`, and `docker compose up`, and do the manual keyboard and reduced-motion walkthrough (specs/001-design-system/quickstart.md).
 - [ ] T073 Verify SC-009: time one developer assembling a new screen from the catalog (target under 30 minutes) and record the result in specs/001-design-system/checklists/requirements.md
 
