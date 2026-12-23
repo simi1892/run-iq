@@ -17,3 +17,12 @@ RUN if grep -rEil "storybook|\.stories" dist; then echo "Storybook content found
 # --- app: static files only ---
 FROM nginx:1.30.9-alpine3.24 AS app
 COPY --from=build-app /app/dist /usr/share/nginx/html
+
+# --- build-storybook: static design-system catalog (development tool only) ---
+FROM deps AS build-storybook
+COPY --chown=vp:vp . .
+RUN vp run build-storybook
+
+# --- storybook: static catalog served separately from the app ---
+FROM nginx:1.30.9-alpine3.24 AS storybook
+COPY --from=build-storybook /app/storybook-static /usr/share/nginx/html

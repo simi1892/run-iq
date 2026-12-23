@@ -1,5 +1,22 @@
+import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import react from "@vitejs/plugin-react";
 import { defineConfig, lazyPlugins } from "vite-plus";
+import { playwright } from "vite-plus/test/browser-playwright";
+
+const storybookProject = (name: string, viewport: { width: number; height: number }) => ({
+  extends: true as const,
+  plugins: [storybookTest({ configDir: ".storybook", storybookScript: "vp run storybook" })],
+  test: {
+    name,
+    browser: {
+      enabled: true,
+      headless: true,
+      provider: playwright(),
+      viewport,
+      instances: [{ browser: "chromium" as const }],
+    },
+  },
+});
 
 export default defineConfig({
   fmt: {
@@ -46,6 +63,8 @@ export default defineConfig({
           include: ["src/**/*.test.ts", "tests/**/*.test.ts"],
         },
       },
+      storybookProject("storybook-mobile", { width: 320, height: 568 }),
+      storybookProject("storybook-desktop", { width: 1440, height: 900 }),
     ],
   },
 });

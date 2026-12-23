@@ -5,3 +5,10 @@ services:
       target: app
     ports:
       - "8080:80"
+
+  storybook:
+    build:
+      context: .
+      target: storybook
+    ports:
+      - "6006:80"

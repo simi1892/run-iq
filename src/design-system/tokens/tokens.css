@@ -1,0 +1,84 @@
+/*
+ * Run-IQ design tokens: the single source of every design value.
+ * Component CSS may only reference these custom properties (see tests/audit/styles.audit.test.ts).
+ */
+:root {
+  /* Color */
+  --color-ink: #000000;
+  --color-paper: #fff8e7;
+  --color-surface: #ffffff;
+  --color-text: var(--color-ink);
+  --color-text-muted: #4b4b4b;
+  --color-text-on-strong: #ffffff;
+  --color-easy: #c8102e;
+  --color-difficult: #1d4ed8;
+  --color-category: #ffd600;
+  --color-positive: #15803d;
+  --color-negative: #b91c1c;
+  --color-focus: var(--color-ink);
+  --color-backdrop: rgb(0 0 0 / 60%);
+
+  /* Typography */
+  --font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --weight-regular: 450;
+  --weight-bold: 700;
+  --weight-black: 900;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 6vw, 2.5rem);
+  --text-3xl: clamp(2.5rem, 12vw, 4rem);
+  --leading-tight: 1.1;
+  --leading-normal: 1.45;
+  --underline-thickness: 0.12em;
+  --underline-offset: 0.18em;
+
+  /* Border and radius */
+  --border-width: 3px;
+  --border-width-strong: 4px;
+  --border: var(--border-width) solid var(--color-ink);
+  --border-strong: var(--border-width-strong) solid var(--color-ink);
+  --radius-none: 0;
+  --radius-sm: 4px;
+
+  /* Shadow: hard offset, never blurred */
+  --shadow-offset: 5px;
+  --shadow-offset-hover: 7px;
+  --shadow-offset-lg: 8px;
+  --shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--color-ink);
+  --shadow-hover: var(--shadow-offset-hover) var(--shadow-offset-hover) 0 0 var(--color-ink);
+  --shadow-lg: var(--shadow-offset-lg) var(--shadow-offset-lg) 0 0 var(--color-ink);
+  --shadow-pressed: 0 0 0 0 var(--color-ink);
+
+  /* Spacing and sizing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --size-tap-min: 2.75rem;
+  --size-hairline: 1px;
+  --size-icon: 1.25em;
+  --size-icon-lg: 1.75rem;
+  --layout-max-width: 40rem;
+  --layout-gutter: var(--space-4);
+
+  /* Motion */
+  --motion-duration: 80ms;
+  --motion-easing: ease-out;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --layout-gutter: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
+}

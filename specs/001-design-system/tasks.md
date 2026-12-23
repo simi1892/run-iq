@@ -79,7 +79,7 @@ component depends on. Audit tests come first.
 
 ### Tests first (must fail before T017–T020)
 
-- [ ] T012 [P] Write tests/audit/tokens.audit.test.ts in tests/audit/tokens.audit.test.ts. It parses `src/design-system/tokens/tokens.css` and asserts:
+- [X] T012 [P] Write tests/audit/tokens.audit.test.ts in tests/audit/tokens.audit.test.ts. It parses `src/design-system/tokens/tokens.css` and asserts:
   - every token name from contracts/tokens.md exists;
   - every approved pair is ≥ 4.5:1 (text-on-strong on easy, difficult, positive, and negative;
     ink on category, paper, and surface; muted on surface and paper);
@@ -88,59 +88,59 @@ component depends on. Audit tests come first.
   - every `--radius-*` is ≤ 6px;
   - `@media (prefers-reduced-motion: reduce)` sets every `--motion-*` duration to `0ms`;
   - `--text-md` is ≥ 1rem.
-- [ ] T013 [P] Write tests/audit/styles.audit.test.ts in tests/audit/styles.audit.test.ts:
+- [X] T013 [P] Write tests/audit/styles.audit.test.ts in tests/audit/styles.audit.test.ts:
   - no hex, `rgb(`, `hsl(`, `px`, `rem`, or `em` literals in any `src/**/*.css` except
     `tokens.css` (allow `0`, `100%`, `1fr`);
   - no `linear-gradient`, `radial-gradient`, `conic-gradient`, `backdrop-filter`, or
     `filter: blur` anywhere in `src/`.
-- [ ] T014 [P] Write tests/audit/copy.audit.test.ts asserting that no file in `src/` contains "ß" in tests/audit/copy.audit.test.ts
-- [ ] T015 [P] Write tests/audit/boundaries.audit.test.ts in tests/audit/boundaries.audit.test.ts:
+- [X] T014 [P] Write tests/audit/copy.audit.test.ts asserting that no file in `src/` contains "ß" in tests/audit/copy.audit.test.ts
+- [X] T015 [P] Write tests/audit/boundaries.audit.test.ts in tests/audit/boundaries.audit.test.ts:
   - no `storybook` or `@storybook/*` import outside `*.stories.tsx` and `.storybook/`;
   - `src/design-system/index.ts` exports nothing from `docs/`, `compositions/`,
     `sample-data/`, or `*.stories.tsx`.
-- [ ] T016 Run `vp test` and confirm T012 fails (tokens.css missing) while T013–T015 pass on the empty tree (tests/audit/).
+- [X] T016 Run `vp test` and confirm T012 fails (tokens.css missing) while T013–T015 pass on the empty tree (tests/audit/).
 
 ### Implementation
 
-- [ ] T017 Create src/design-system/tokens/tokens.css with every token and value from contracts/tokens.md verbatim (color, typography, border, radius, shadow, spacing `--space-1…6, --space-8`, `--size-tap-min: 2.75rem`, layout, motion), including the reduced-motion media query, in src/design-system/tokens/tokens.css
-- [ ] T018 [P] Download `archivo-latin-wght-normal.woff2` and `archivo-latin-ext-wght-normal.woff2` from `@fontsource-variable/archivo@5.3.1` (npm tarball, one time), together with `OFL.txt`, into src/design-system/fonts/. Then write `@font-face` rules (family "Archivo", `font-weight: 100 900`, `font-display: swap`, unicode ranges per subset) in src/design-system/tokens/fonts.css
-- [ ] T019 [P] Create src/design-system/tokens/base.css in src/design-system/tokens/base.css:
+- [X] T017 Create src/design-system/tokens/tokens.css with every token and value from contracts/tokens.md verbatim (color, typography, border, radius, shadow, spacing `--space-1…6, --space-8`, `--size-tap-min: 2.75rem`, layout, motion), including the reduced-motion media query, in src/design-system/tokens/tokens.css
+- [X] T018 [P] Download `archivo-latin-wght-normal.woff2` and `archivo-latin-ext-wght-normal.woff2` from `@fontsource-variable/archivo@5.3.1` (npm tarball, one time), together with `OFL.txt`, into src/design-system/fonts/. Then write `@font-face` rules (family "Archivo", `font-weight: 100 900`, `font-display: swap`, unicode ranges per subset) in src/design-system/tokens/fonts.css
+- [X] T019 [P] Create src/design-system/tokens/base.css in src/design-system/tokens/base.css:
   - box-sizing reset;
   - `body` with paper background, ink text, `--font-family`, `--text-md`, `--leading-normal`;
   - `h1`–`h3` with `--weight-black` and `--leading-tight`;
   - `:focus-visible { outline: var(--border-width-strong) solid var(--color-focus); outline-offset: var(--space-1) }`;
   - a `.visually-hidden` utility.
-- [ ] T020 [P] Create src/design-system/global.css importing fonts.css, tokens.css, and base.css in that order in src/design-system/global.css
-- [ ] T021 [P] Create src/design-system/icons/Icon.tsx per contracts/components.md (`IconName = 'check' | 'cross' | 'hint' | 'arrow-right' | 'info' | 'alert'`; inline SVG, `currentColor`, `aria-hidden` unless `label` is given, then `role="img"` and `aria-label`) in src/design-system/icons/Icon.tsx
-- [ ] T022 Create src/design-system/index.ts exporting `Icon` and its types, and import `./design-system/global.css` in src/main.tsx (src/design-system/index.ts, src/main.tsx)
-- [ ] T023 Add pinned devDependencies `storybook@11.0.8`, `@storybook/react-vite@11.0.8`, `@storybook/addon-docs@11.0.8`, `@storybook/addon-a11y@11.0.8`, `@storybook/addon-vitest@11.0.8`, `@vitest/browser-playwright@5.1.2`, `playwright@1.66.1`, plus scripts `storybook: storybook dev -p 6006` and `build-storybook: storybook build`, then run `vp install` (package.json, pnpm-lock.yaml)
-- [ ] T024 Create .storybook/main.ts in .storybook/main.ts **manually** (research R2: `storybook init` may not detect Vite+):
+- [X] T020 [P] Create src/design-system/global.css importing fonts.css, tokens.css, and base.css in that order in src/design-system/global.css
+- [X] T021 [P] Create src/design-system/icons/Icon.tsx per contracts/components.md (`IconName = 'check' | 'cross' | 'hint' | 'arrow-right' | 'info' | 'alert'`; inline SVG, `currentColor`, `aria-hidden` unless `label` is given, then `role="img"` and `aria-label`) in src/design-system/icons/Icon.tsx
+- [X] T022 Create src/design-system/index.ts exporting `Icon` and its types, and import `./design-system/global.css` in src/main.tsx (src/design-system/index.ts, src/main.tsx)
+- [X] T023 Add pinned devDependencies `storybook@11.0.8`, `@storybook/react-vite@11.0.8`, `@storybook/addon-docs@11.0.8`, `@storybook/addon-a11y@11.0.8`, `@storybook/addon-vitest@11.0.8`, `@vitest/browser-playwright@5.1.2`, `playwright@1.66.1`, plus scripts `storybook: storybook dev -p 6006` and `build-storybook: storybook build`, then run `vp install` (package.json, pnpm-lock.yaml)
+- [X] T024 Create .storybook/main.ts in .storybook/main.ts **manually** (research R2: `storybook init` may not detect Vite+):
   - framework `@storybook/react-vite`;
   - stories `../src/**/*.stories.tsx`;
   - addons docs, a11y, and vitest;
   - `core.disableTelemetry: true`;
   - `typescript.reactDocgen: 'react-docgen'`.
-- [ ] T025 [P] Create .storybook/preview.tsx in .storybook/preview.tsx:
+- [X] T025 [P] Create .storybook/preview.tsx in .storybook/preview.tsx:
   - import `../src/design-system/global.css`;
   - `parameters.a11y.test = 'error'` and axe `runOnly` tags `wcag2a`, `wcag2aa`, `wcag21aa`,
     `wcag22aa`;
   - viewports 320×568, 390×844, 768×1024, 1440×900;
   - a decorator setting `document.documentElement.lang = 'de-CH'`.
-- [ ] T026 [P] Create .storybook/vitest.setup.ts in .storybook/vitest.setup.ts:
+- [X] T026 [P] Create .storybook/vitest.setup.ts in .storybook/vitest.setup.ts:
   - `setProjectAnnotations([a11yAnnotations, previewAnnotations])`;
   - a global `afterEach` asserting no horizontal overflow
     (`document.documentElement.scrollWidth <= clientWidth`);
   - in the same `afterEach`, every visible `button, a[href], input, select, textarea, [role=button], [role=radio]` (or its associated label) measures ≥ 44×44 px.
-- [ ] T027 Extend `test.projects` in vite.config.ts with `storybook-mobile` and `storybook-desktop` in vite.config.ts:
+- [X] T027 Extend `test.projects` in vite.config.ts with `storybook-mobile` and `storybook-desktop` in vite.config.ts:
   - `extends: true`, plugin `storybookTest({ configDir: '.storybook', storybookScript: 'vp run storybook' })`;
   - browser enabled, provider `playwright()` from `vite-plus/test/browser-playwright`, headless;
   - instance `chromium` with viewport `{ width: 320, height: 568 }` and
     `{ width: 1440, height: 900 }` respectively;
   - `setupFiles: ['.storybook/vitest.setup.ts']`.
-- [ ] T028 [P] Create story-only docs helpers `TokenTable.tsx` (reads computed custom properties and shows name, value, and usage) and `ContrastTable.tsx` (computes WCAG ratios for the approved pairs) in src/design-system/docs/
-- [ ] T029 Create src/design-system/docs/Tokens.stories.tsx (title "Grundlagen/Tokens": color, typography, border, radius, shadow, spacing, motion, and contrast tables) and src/design-system/icons/Icon.stories.tsx (all icons, decorative and labeled) in src/design-system/docs/Tokens.stories.tsx and src/design-system/icons/Icon.stories.tsx
-- [ ] T030 Extend the Dockerfile with stage `build-storybook` (`FROM deps`, copy sources, `vp run build-storybook`) and stage `storybook` (`FROM nginx:1.30.9-alpine3.24`, copy `storybook-static`), and add a `storybook` service (target `storybook`, port `6006:80`) in Dockerfile and compose.yaml
-- [ ] T031 Run `vp exec playwright install chromium`, then `vp test`. All audits and the Tokens and Icon stories pass in both Storybook projects (vite.config.ts, .storybook/).
+- [X] T028 [P] Create story-only docs helpers `TokenTable.tsx` (reads computed custom properties and shows name, value, and usage) and `ContrastTable.tsx` (computes WCAG ratios for the approved pairs) in src/design-system/docs/
+- [X] T029 Create src/design-system/docs/Tokens.stories.tsx (title "Grundlagen/Tokens": color, typography, border, radius, shadow, spacing, motion, and contrast tables) and src/design-system/icons/Icon.stories.tsx (all icons, decorative and labeled) in src/design-system/docs/Tokens.stories.tsx and src/design-system/icons/Icon.stories.tsx
+- [X] T030 Extend the Dockerfile with stage `build-storybook` (`FROM deps`, copy sources, `vp run build-storybook`) and stage `storybook` (`FROM nginx:1.30.9-alpine3.24`, copy `storybook-static`), and add a `storybook` service (target `storybook`, port `6006:80`) in Dockerfile and compose.yaml
+- [X] T031 Run `vp exec playwright install chromium`, then `vp test`. All audits and the Tokens and Icon stories pass in both Storybook projects (vite.config.ts, .storybook/).
 
 **Checkpoint**: the foundation is ready.
 
