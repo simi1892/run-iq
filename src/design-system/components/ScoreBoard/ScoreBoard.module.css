@@ -1,0 +1,96 @@
+.board {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.panel {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.active {
+  border: var(--border-strong);
+  background: var(--color-category);
+}
+
+.winner {
+  border: var(--border-strong);
+  background: var(--color-category);
+}
+
+.name {
+  font-weight: var(--weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.score {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+}
+
+.iq {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-tight);
+  font-variant-numeric: tabular-nums;
+  min-width: 3ch;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.change,
+.turn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border);
+  font-weight: var(--weight-black);
+}
+
+.up {
+  background: var(--color-positive);
+  color: var(--color-text-on-strong);
+}
+
+.down {
+  background: var(--color-negative);
+  color: var(--color-text-on-strong);
+}
+
+.turn {
+  background: var(--color-ink);
+  color: var(--color-surface);
+}
+
+.result {
+  padding: var(--space-3);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-tight);
+  text-align: center;
+}

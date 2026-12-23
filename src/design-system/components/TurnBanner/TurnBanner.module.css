@@ -1,0 +1,28 @@
+.banner {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  border: var(--border);
+}
+
+.player {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  font-weight: var(--weight-bold);
+}
+
+.round {
+  padding: 0 var(--space-2);
+  background: var(--color-category);
+  color: var(--color-ink);
+}

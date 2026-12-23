@@ -276,7 +276,7 @@ two large judge controls.
 
 ### Tests for User Story 3 (write first, must fail)
 
-- [ ] T045 [P] [US3] Write src/design-system/components/ScoreBoard/ScoreBoard.stories.tsx in src/design-system/components/ScoreBoard/ScoreBoard.stories.tsx:
+- [X] T045 [P] [US3] Write src/design-system/components/ScoreBoard/ScoreBoard.stories.tsx in src/design-system/components/ScoreBoard/ScoreBoard.stories.tsx:
   - stories: Default (100:100), ActivePlayer1, ActivePlayer2, LastChangePlus4,
     LastChangePlus2, LastChangeMinus2, Tie, Low52High196, LongNames (20 characters),
     ResultWinner, ResultDraw;
@@ -286,11 +286,11 @@ two large judge controls.
     `lastChange` arg changes;
   - play: the result shows "… gewinnt" or "Unentschieden";
   - play: both panels share one row at 320 px (same `offsetTop`).
-- [ ] T046 [P] [US3] Write src/design-system/components/TurnBanner/TurnBanner.stories.tsx in src/design-system/components/TurnBanner/TurnBanner.stories.tsx:
+- [X] T046 [P] [US3] Write src/design-system/components/TurnBanner/TurnBanner.stories.tsx in src/design-system/components/TurnBanner/TurnBanner.stories.tsx:
   - stories: Quiz, Memory, FirstCard, LastCard, LongName;
   - play: the texts "{name} ist am Zug", "Quizrunde" or "Gedächtnisrunde", and
     "Karte 3 von 12" are shown.
-- [ ] T047 [P] [US3] Write src/design-system/components/JudgeControls/JudgeControls.stories.tsx in src/design-system/components/JudgeControls/JudgeControls.stories.tsx:
+- [X] T047 [P] [US3] Write src/design-system/components/JudgeControls/JudgeControls.stories.tsx in src/design-system/components/JudgeControls/JudgeControls.stories.tsx:
   - stories: Enabled, Disabled;
   - play: "Richtig" and "Falsch" each call only their own callback via click, Enter, and
     Space;
@@ -300,20 +300,20 @@ two large judge controls.
 
 ### Implementation for User Story 3
 
-- [ ] T048 [P] [US3] Implement src/design-system/components/ScoreBoard/ScoreBoard.tsx and ScoreBoard.module.css per contracts/components.md in src/design-system/components/ScoreBoard/:
+- [X] T048 [P] [US3] Implement src/design-system/components/ScoreBoard/ScoreBoard.tsx and ScoreBoard.module.css per contracts/components.md in src/design-system/components/ScoreBoard/:
   - `players: readonly [PlayerDisplayData, PlayerDisplayData]`, where `name` is "1–20
     characters; wraps, never truncated", `iq` has a "display range 52–196; tabular figures,
     width reserved for 3 digits", and `lastChange?: 4 | 2 | -2`;
   - `activePlayer?: 0 | 1`;
   - `result?` (when set, `activePlayer` is ignored);
   - a polite live region.
-- [ ] T049 [P] [US3] Implement src/design-system/components/TurnBanner/TurnBanner.tsx and TurnBanner.module.css (`playerName`, `round: 'quiz' | 'memory'`, `cardNumber` 1–12, `cardTotal` default 12) in src/design-system/components/TurnBanner/
-- [ ] T050 [P] [US3] Implement src/design-system/components/JudgeControls/JudgeControls.tsx and JudgeControls.module.css in src/design-system/components/JudgeControls/:
+- [X] T049 [P] [US3] Implement src/design-system/components/TurnBanner/TurnBanner.tsx and TurnBanner.module.css (`playerName`, `round: 'quiz' | 'memory'`, `cardNumber` 1–12, `cardTotal` default 12) in src/design-system/components/TurnBanner/
+- [X] T050 [P] [US3] Implement src/design-system/components/JudgeControls/JudgeControls.tsx and JudgeControls.module.css in src/design-system/components/JudgeControls/:
   - two `Button`s: `positive` with the check icon "Richtig" and `negative` with the cross icon
     "Falsch";
   - `role="group"` with `aria-label="Antwort bewerten"`;
   - gap `--space-4`; side by side, stacking only if needed at 320 px.
-- [ ] T051 [US3] Export `ScoreBoard`, `TurnBanner`, `JudgeControls`, and their types from src/design-system/index.ts
+- [X] T051 [US3] Export `ScoreBoard`, `TurnBanner`, `JudgeControls`, and their types from src/design-system/index.ts
 
 **Checkpoint**: US3 is complete.
 

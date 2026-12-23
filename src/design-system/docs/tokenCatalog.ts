@@ -80,6 +80,11 @@ export const tokenCatalog: readonly TokenInfo[] = [
   },
   { name: "--size-hairline", group: "Abstand und Grösse", usage: "Technische Mindestgrösse" },
   { name: "--size-icon", group: "Abstand und Grösse", usage: "Symbolgrösse im Text" },
+  {
+    name: "--size-control-min",
+    group: "Abstand und Grösse",
+    usage: "Mindestbreite nebeneinander liegender Knöpfe",
+  },
   { name: "--size-icon-lg", group: "Abstand und Grösse", usage: "Grosse Symbole" },
   { name: "--layout-max-width", group: "Abstand und Grösse", usage: "Maximale Lesebreite" },
   { name: "--layout-gutter", group: "Abstand und Grösse", usage: "Seitenrand (breiter ab 48rem)" },
