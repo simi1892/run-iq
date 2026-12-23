@@ -26,3 +26,33 @@ describe("design-system public API", () => {
     expect(source).not.toMatch(/\/(docs|compositions|sample-data)\/|\.stories/);
   });
 });
+
+describe("reference compositions use only the public design-system API", () => {
+  const dir = "src/design-system/compositions";
+  const files = existsSync(join(repoRoot, dir)) ? listFiles(dir) : [];
+  const allowedImport =
+    /^(\.\.\/index|\.\.\/sample-data\/[\w-]+|storybook\/[\w/-]+|@storybook\/[\w/-]+)$/;
+
+  it("contains exactly 11 composition stories", () => {
+    expect(files.filter((path) => path.endsWith(".stories.tsx"))).toHaveLength(11);
+    expect(files.every((path) => path.endsWith(".stories.tsx"))).toBe(true);
+  });
+
+  it.each(files)("%s imports only the design-system index, sample data and Storybook", (path) => {
+    const source = readRepoFile(path);
+    const specifiers = [...source.matchAll(/(?:from|import)\s+["']([^"']+)["']/g)].map(
+      (match) => match[1],
+    );
+    expect(specifiers.length).toBeGreaterThan(0);
+    for (const specifier of specifiers) {
+      expect(specifier, `${path} imports ${specifier}`).toMatch(allowedImport);
+    }
+  });
+
+  it.each(files)("%s has no CSS import, style or className", (path) => {
+    const source = readRepoFile(path);
+    expect(source).not.toMatch(/\.css["']/);
+    expect(source).not.toMatch(/\bstyle=/);
+    expect(source).not.toMatch(/\bclassName=/);
+  });
+});

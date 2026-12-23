@@ -1,0 +1,13 @@
+.screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--layout-gutter);
+  background: var(--color-paper);
+  color: var(--color-text);
+}
+
+.content {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+}

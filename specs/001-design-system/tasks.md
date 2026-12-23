@@ -392,26 +392,26 @@ and plain text, and is usable at 320, 390, 768, and 1440 px.
 
 ### Tests for User Story 5 (write first, must fail)
 
-- [ ] T061 [US5] Extend tests/audit/boundaries.audit.test.ts in tests/audit/boundaries.audit.test.ts:
+- [X] T061 [US5] Extend tests/audit/boundaries.audit.test.ts in tests/audit/boundaries.audit.test.ts:
   - files in `src/design-system/compositions/` import only from `../index`, `../sample-data`,
     and `storybook`/`@storybook/*`;
   - they contain no `.css` import, `style=`, or `className=`;
   - the directory contains exactly 11 composition stories.
-- [ ] T062 [P] [US5] Write src/design-system/layout/Layout.stories.tsx (Screen with content, Stack with gaps 1–8, Cluster wrapping at 320 px) in src/design-system/layout/Layout.stories.tsx
+- [X] T062 [P] [US5] Write src/design-system/layout/Layout.stories.tsx (Screen with content, Stack with gaps 1–8, Cluster wrapping at 320 px) in src/design-system/layout/Layout.stories.tsx
 
 ### Implementation for User Story 5
 
-- [ ] T063 [US5] Implement the layout helpers in src/design-system/layout/:
+- [X] T063 [US5] Implement the layout helpers in src/design-system/layout/:
   - `Screen` (paper background, `--layout-gutter` padding, centered `--layout-max-width`);
   - `Stack` (`gap?: SpaceToken`, vertical);
   - `Cluster` (`gap?`, `align?`, horizontal wrap);
   - each with its own `.module.css` (Screen.tsx, Stack.tsx, Cluster.tsx).
-- [ ] T064 [US5] Export `Screen`, `Stack`, `Cluster`, and `SpaceToken` from src/design-system/index.ts
-- [ ] T065 [P] [US5] Create compositions Setup.stories.tsx (title "Bildschirme/Spielstart": h1 "Run-IQ", NameInput ×2, DifficultySelector, primary Button "Spiel starten") and PassDevice.stories.tsx in src/design-system/compositions/
-- [ ] T066 [P] [US5] Create compositions QuizQuestion.stories.tsx, QuizWithOptions.stories.tsx, and SolutionJudge.stories.tsx (TurnBanner, ScoreBoard, QuizCard in the matching view, Buttons "Hinweis zeigen" / "Lösung zeigen", JudgeControls) in src/design-system/compositions/
-- [ ] T067 [P] [US5] Create compositions MemoryCue.stories.tsx, MemoryHint.stories.tsx, and RoundTransition.stories.tsx (PassDeviceScreen with the message "Die Gedächtnisrunde beginnt") in src/design-system/compositions/
-- [ ] T068 [P] [US5] Create compositions GameEndWin.stories.tsx, GameEndDraw.stories.tsx (ScoreBoard `result`, Button "Neues Spiel"), and QuitConfirm.stories.tsx (Dialog "Spiel wirklich beenden?", actions "Beenden" / "Abbrechen") in src/design-system/compositions/
-- [ ] T069 [US5] Rebuild the placeholder in src/main.tsx with `Screen` and `Stack` ("Run-IQ" `h1`, "Das Spiel folgt bald." paragraph), with no CSS of its own, in src/main.tsx
+- [X] T064 [US5] Export `Screen`, `Stack`, `Cluster`, and `SpaceToken` from src/design-system/index.ts
+- [X] T065 [P] [US5] Create compositions Setup.stories.tsx (title "Bildschirme/Spielstart": h1 "Run-IQ", NameInput ×2, DifficultySelector, primary Button "Spiel starten") and PassDevice.stories.tsx in src/design-system/compositions/
+- [X] T066 [P] [US5] Create compositions QuizQuestion.stories.tsx, QuizWithOptions.stories.tsx, and SolutionJudge.stories.tsx (TurnBanner, ScoreBoard, QuizCard in the matching view, Buttons "Hinweis zeigen" / "Lösung zeigen", JudgeControls) in src/design-system/compositions/
+- [X] T067 [P] [US5] Create compositions MemoryCue.stories.tsx, MemoryHint.stories.tsx, and RoundTransition.stories.tsx (PassDeviceScreen with the message "Die Gedächtnisrunde beginnt") in src/design-system/compositions/
+- [X] T068 [P] [US5] Create compositions GameEndWin.stories.tsx, GameEndDraw.stories.tsx (ScoreBoard `result`, Button "Neues Spiel"), and QuitConfirm.stories.tsx (Dialog "Spiel wirklich beenden?", actions "Beenden" / "Abbrechen") in src/design-system/compositions/
+- [X] T069 [US5] Rebuild the placeholder in src/main.tsx with `Screen` and `Stack` ("Run-IQ" `h1`, "Das Spiel folgt bald." paragraph), with no CSS of its own, in src/main.tsx
 
 **Checkpoint**: US5 is complete; 11 reference screens are tested for axe, overflow, and tap size.
 
