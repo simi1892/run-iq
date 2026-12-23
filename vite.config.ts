@@ -32,6 +32,22 @@ const storybookProject = (
   },
 });
 
+/** Browser tests for app screens (outside Storybook, which is reserved for the design system). */
+const appProject = (name: string, viewport: { width: number; height: number }) => ({
+  extends: true as const,
+  test: {
+    name,
+    include: ["src/app/**/*.browser.test.tsx"],
+    browser: {
+      enabled: true,
+      headless: true,
+      provider: playwright(),
+      viewport,
+      instances: [{ browser: "chromium" as const }],
+    },
+  },
+});
+
 export default defineConfig({
   fmt: {
     ignorePatterns: [".specify/**", ".opencode/**", "specs/**"],
@@ -77,6 +93,8 @@ export default defineConfig({
           include: ["src/**/*.test.ts", "tests/**/*.test.ts"],
         },
       },
+      appProject("app-mobile", { width: 320, height: 568 }),
+      appProject("app-desktop", { width: 1440, height: 900 }),
       storybookProject("storybook-mobile", "phoneSmall", { width: 320, height: 568 }),
       storybookProject("storybook-desktop", "desktop", { width: 1440, height: 900 }),
     ],

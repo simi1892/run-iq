@@ -39,29 +39,29 @@ line.
 **Purpose**: the new dependency, the git-ignored private card location, the browser test
 project for app screens, and the audits.
 
-- [ ] T001 Add the pinned devDependency `axe-core@4.14.1` and run `vp install` (package.json, pnpm-lock.yaml)
-- [ ] T002 [P] Add `cards/private/*` and `!cards/private/README.md` to .gitignore, and create cards/private/README.md (English) in .gitignore and cards/private/README.md. The README explains:
+- [X] T001 Add the pinned devDependency `axe-core@4.14.1` and run `vp install` (package.json, pnpm-lock.yaml)
+- [X] T002 [P] Add `cards/private/*` and `!cards/private/README.md` to .gitignore, and create cards/private/README.md (English) in .gitignore and cards/private/README.md. The README explains:
   - that `cards.json` here replaces the samples;
   - the format v1 (link to specs/002-local-game/contracts/card-file.md);
   - "never commit this file";
   - "Docker images built while this file exists contain it: do not push them".
-- [ ] T003 [P] Write tests/audit/engine-purity.audit.test.ts in tests/audit/engine-purity.audit.test.ts:
+- [X] T003 [P] Write tests/audit/engine-purity.audit.test.ts in tests/audit/engine-purity.audit.test.ts:
   - every import in `src/engine/**/*.ts` (excluding `__tests__`) is a relative path inside
     `src/engine/`;
   - no identifiers `window`, `document`, `localStorage`, `setTimeout`, `setInterval`, or
     `Math.random`;
   - no `react` or `design-system` strings.
-- [ ] T004 [P] Write tests/audit/private-cards.audit.test.ts asserting that `git check-ignore -q cards/private/cards.json` exits 0 and `git check-ignore -q cards/private/README.md` exits 1 in tests/audit/private-cards.audit.test.ts
-- [ ] T005 [P] Extend tests/audit/copy.audit.test.ts to also scan cards/sample-cards.json for "ß" (skip if the file doesn't exist yet) in tests/audit/copy.audit.test.ts
-- [ ] T006 Add test projects `app-mobile` (viewport 320×568) and `app-desktop` (1440×900) to `test.projects` in vite.config.ts: `extends: true`, browser mode with `playwright()` from `vite-plus/test/browser-playwright`, headless chromium, include `src/app/**/*.browser.test.tsx`
-- [ ] T007 [P] Create the render helper in src/app/__tests__/render.tsx: `render(ui)` mounts with `createRoot` inside React `act` into a fresh container, returns `{ container, unmount, rerender }`, with automatic cleanup `afterEach`
-- [ ] T008 [P] Create check helpers in src/app/__tests__/checks.ts:
+- [X] T004 [P] Write tests/audit/private-cards.audit.test.ts asserting that `git check-ignore -q cards/private/cards.json` exits 0 and `git check-ignore -q cards/private/README.md` exits 1 in tests/audit/private-cards.audit.test.ts
+- [X] T005 [P] Extend tests/audit/copy.audit.test.ts to also scan cards/sample-cards.json for "ß" (skip if the file doesn't exist yet) in tests/audit/copy.audit.test.ts
+- [X] T006 Add test projects `app-mobile` (viewport 320×568) and `app-desktop` (1440×900) to `test.projects` in vite.config.ts: `extends: true`, browser mode with `playwright()` from `vite-plus/test/browser-playwright`, headless chromium, include `src/app/**/*.browser.test.tsx`
+- [X] T007 [P] Create the render helper in src/app/__tests__/render.tsx: `render(ui)` mounts with `createRoot` inside React `act` into a fresh container, returns `{ container, unmount, rerender }`, with automatic cleanup `afterEach`
+- [X] T008 [P] Create check helpers in src/app/__tests__/checks.ts:
   - `expectNoA11yViolations()` runs `axe-core` with tags `wcag2a`, `wcag2aa`, `wcag21aa`,
     `wcag22aa` and fails listing the violations;
   - `expectNoHorizontalOverflow()`;
   - `expectTapTargets()` (≥ 44×44 px for buttons, inputs, and radios);
   - `expectAbsent(text)` (fails if `document.body.innerHTML` contains `text`).
-- [ ] T009 Write the smoke test src/app/__tests__/smoke.browser.test.tsx, which renders `<Screen><h1>Run-IQ</h1></Screen>` from the design system and runs all checks from T008 (src/app/__tests__/smoke.browser.test.tsx)
+- [X] T009 Write the smoke test src/app/__tests__/smoke.browser.test.tsx, which renders `<Screen><h1>Run-IQ</h1></Screen>` from the design system and runs all checks from T008 (src/app/__tests__/smoke.browser.test.tsx)
 
 **Checkpoint**: infrastructure is ready; audits pass vacuously (no engine yet).
 
