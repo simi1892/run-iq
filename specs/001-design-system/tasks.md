@@ -205,24 +205,24 @@ what is and isn't in the DOM and accessibility tree.
 
 ### Tests for User Story 2 (write first, must fail)
 
-- [ ] T036 [P] [US2] Write src/design-system/components/QuizCard/segmentQuestion.test.ts in src/design-system/components/QuizCard/segmentQuestion.test.ts covering the data-model rules verbatim:
+- [X] T036 [P] [US2] Write src/design-system/components/QuizCard/segmentQuestion.test.ts in src/design-system/components/QuizCard/segmentQuestion.test.ts covering the data-model rules verbatim:
   1. "Joining all segment texts returns `question` unchanged".
   2. "Only the **first** occurrence of the cue and of the hint is marked".
   3. "If the cue or hint is empty or not found, it is not marked and no error is raised".
   4. "If the cue and hint ranges overlap, only the cue is marked".
   5. "Without `markings`, a single unmarked segment is returned".
-- [ ] T037 [P] [US2] Create original German story sample data in src/design-system/sample-data/sampleCards.ts:
+- [X] T037 [P] [US2] Create original German story sample data in src/design-system/sample-data/sampleCards.ts:
   - 2 easy and 2 difficult cards (Swiss spelling, no "ß", not from Swiss IQ);
   - one long card at the limits (question 300 characters, options 80 characters, category
     30 characters);
   - one card whose cue appears twice;
   - one card without `funFact`.
-- [ ] T038 [P] [US2] Write src/design-system/components/AnswerOption/AnswerOption.stories.tsx in src/design-system/components/AnswerOption/AnswerOption.stories.tsx:
+- [X] T038 [P] [US2] Write src/design-system/components/AnswerOption/AnswerOption.stories.tsx in src/design-system/components/AnswerOption/AnswerOption.stories.tsx:
   - stories: Neutral, Correct, NotCorrect, LongText (80 characters);
   - play: Correct shows the text "Richtig" and a check icon;
   - play: NotCorrect text stays readable (axe contrast);
   - play: no element has an interactive role (display only, FR-028).
-- [ ] T039 [P] [US2] Write src/design-system/components/QuizCard/QuizCard.stories.tsx in src/design-system/components/QuizCard/QuizCard.stories.tsx:
+- [X] T039 [P] [US2] Write src/design-system/components/QuizCard/QuizCard.stories.tsx in src/design-system/components/QuizCard/QuizCard.stories.tsx:
   - stories for each `view` (`question`, `question-options`, `solution`, `memory-cue`,
     `memory-hint`) × `easy` and `difficult`, plus WithMarkings, SolutionWithoutFunFact,
     LongContent, CueNotFound, and CueTwice;
@@ -237,13 +237,13 @@ what is and isn't in the DOM and accessibility tree.
 
 ### Implementation for User Story 2
 
-- [ ] T040 [US2] Implement `segmentQuestion(question, markings?) → QuestionSegment[]` (`{ text: string; mark: 'cue' | 'hint' | null }`) in src/design-system/components/QuizCard/segmentQuestion.ts
-- [ ] T041 [P] [US2] Implement src/design-system/components/AnswerOption/AnswerOption.tsx and AnswerOption.module.css in src/design-system/components/AnswerOption/:
+- [X] T040 [US2] Implement `segmentQuestion(question, markings?) → QuestionSegment[]` (`{ text: string; mark: 'cue' | 'hint' | null }`) in src/design-system/components/QuizCard/segmentQuestion.ts
+- [X] T041 [P] [US2] Implement src/design-system/components/AnswerOption/AnswerOption.tsx and AnswerOption.module.css in src/design-system/components/AnswerOption/:
   - props `letter: 'A' | 'B' | 'C'`, `text`, `state?: 'neutral' | 'correct' | 'not-correct'`;
   - letter badge, border, shadow;
   - correct = positive marker, check icon, and "Richtig";
   - not-correct = muted.
-- [ ] T042 [US2] Implement src/design-system/components/QuizCard/QuizCard.tsx in src/design-system/components/QuizCard/QuizCard.tsx:
+- [X] T042 [US2] Implement src/design-system/components/QuizCard/QuizCard.tsx in src/design-system/components/QuizCard/QuizCard.tsx:
   - discriminated union props from contracts/components.md (each view receives only its
     fields);
   - yellow category label and difficulty text badge;
@@ -251,7 +251,7 @@ what is and isn't in the DOM and accessibility tree.
     "Hinweis:";
   - options rendered through AnswerOption;
   - funFact section "Wusstest du?" only when present.
-- [ ] T043 [US2] Create src/design-system/components/QuizCard/QuizCard.module.css in src/design-system/components/QuizCard/QuizCard.module.css:
+- [X] T043 [US2] Create src/design-system/components/QuizCard/QuizCard.module.css in src/design-system/components/QuizCard/QuizCard.module.css:
   - easy face `--color-easy` and difficult face `--color-difficult`, with
     `--color-text-on-strong`;
   - `--border-width-strong`, `--shadow-lg`, `--radius-none`;
@@ -259,7 +259,7 @@ what is and isn't in the DOM and accessibility tree.
     using the token thickness;
   - question `--text-xl`, memory cue `--text-2xl`;
   - long text wraps at 320 px.
-- [ ] T044 [US2] Export `QuizCard`, `AnswerOption`, `segmentQuestion`, and their types from src/design-system/index.ts
+- [X] T044 [US2] Export `QuizCard`, `AnswerOption`, `segmentQuestion`, and their types from src/design-system/index.ts
 
 **Checkpoint**: US2 is complete; cards render every turn state with fairness verified.
 
